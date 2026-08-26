@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Program teaser - renders a Program node through the card component.
+ *
+ * The props are mapped from the node's own fields rather than from the Teaser
+ * view mode's field table, so a Program renders as a card wherever a teaser
+ * is asked for: the /programs listing, a Views block, a search result.
+ *
+ * field_image is a MEDIA reference (see Parks-Content-Model-Spec.md section 1),
+ * not a plain image field, so the image has to be resolved
+ * media -> field_media_image -> file -> URI. Every hop is guarded: the demo
+ * Program nodes ship without an image, and a trainee part-way through
+ * Module 2 may not have created the field at all.
+ *
+ * The `image` prop is added by merge rather than being set to null, because
+ * SDC validates props against the schema and null is not a valid object.
+ *
+ * Method calls here stay inside Drupal's Twig sandbox, which only permits
+ * get*, has* and is* on entity objects - hence file_url() rather than
+ * file.createFileUrl().
+ */
+#}
+{# `label` in a node template is the rendered title field, which arrives wrapped
+   in a span. The card wants the plain string, so use the entity's own label. #}
+{% set title = node.label %}
+
+{% set card_props = {
+  heading: title,
+  summary: node.hasField('field_summary') ? node.field_summary.value|default('') : '',
+  url: url,
+  badge: '',
+} %}
+
+{% if node.hasField('field_image') and node.field_image.entity %}
+  {% set media = node.field_image.entity %}
+  {% if media.hasField('field_media_image') and media.field_media_image.entity %}
+    {% set image_field = media.field_media_image %}
+    {% set file_uri = image_field.entity.uri.value %}
+    {% if file_uri %}
+      {# Image field properties come back as strings; the card schema declares
+         width and height as integers, so add 0 to cast them. #}
+      {% set card_props = card_props|merge({
+        image: {
+          src: file_url(file_uri),
+          alt: image_field.alt|default(title),
+          width: image_field.width + 0,
+          height: image_field.height + 0,
+        },
+      }) %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+<div{{ attributes.addClass('parks-teaser') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ include('parks_theme:card', card_props, with_context = false) }}
+</div>

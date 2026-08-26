@@ -1,0 +1,75 @@
+name: Hero
+status: stable
+group: Parks
+description: >
+  A full-width introductory banner with a heading, rich-text body, optional
+  image and call-to-action link. Has an "extra" slot for the occasions when a
+  designer needs something unusual under the heading.
+
+props:
+  type: object
+  required:
+    - heading
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: The banner headline. Keep it short - this renders large.
+      examples:
+        - 'Find your next program'
+        - 'Summer registration is open'
+
+    body:
+      type: string
+      title: Body
+      description: One or two sentences of introductory text.
+      # A rich-text prop. The content type is what turns this into an editor
+      # rather than a plain text field.
+      contentMediaType: text/html
+      examples:
+        - '<p>Swim lessons, yoga, camps and more across three facilities.</p>'
+
+    image:
+      type: object
+      title: Background image
+      description: An optional image shown behind or beside the text.
+      properties:
+        src:
+          type: string
+          format: uri-reference
+        alt:
+          type: string
+        width:
+          type: integer
+        height:
+          type: integer
+      required:
+        - src
+        - alt
+
+    alignment:
+      type: string
+      title: Alignment
+      description: Where the text sits within the banner.
+      enum:
+        - left
+        - center
+      examples:
+        - left
+
+    cta_url:
+      type: string
+      format: uri-reference
+      title: Call to action link
+      description: Where the banner button points. Leave empty for no button.
+      examples:
+        - '/programs'
+
+slots:
+  extra:
+    title: Extra
+    description: >
+      Optional content placed under the heading and body - a search form, a
+      set of quick links, or anything else that does not fit the props.

@@ -1,0 +1,21 @@
+parks_theme.narrow:
+  label: Narrow
+  mediaQuery: 'all and (min-width: 0px)'
+  weight: 0
+  multipliers:
+    - 1x
+    - 2x
+parks_theme.medium:
+  label: Medium
+  mediaQuery: 'all and (min-width: 40rem)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x
+parks_theme.wide:
+  label: Wide
+  mediaQuery: 'all and (min-width: 64rem)'
+  weight: 2
+  multipliers:
+    - 1x
+    - 2x

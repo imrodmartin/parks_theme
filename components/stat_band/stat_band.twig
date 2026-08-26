@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Stat band component. A container - the figures come from the `stats` slot.
+ */
+#}
+<section class="parks-stat-band">
+  {% if heading %}
+    <h2 class="parks-stat-band__heading">{{ heading }}</h2>
+  {% endif %}
+
+  <div class="parks-stat-band__items">
+    {{ stats }}
+  </div>
+</section>

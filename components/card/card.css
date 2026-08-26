@@ -1,0 +1,89 @@
+/**
+ * @file
+ * Card component styles. Loaded automatically when the component renders -
+ * no declaration in parks_theme.libraries.yml is needed.
+ */
+
+.parks-card {
+  display: flex;
+  overflow: hidden;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--parks-color-border);
+  border-radius: var(--parks-radius-l);
+  background: var(--parks-color-surface);
+  box-shadow: var(--parks-shadow-s);
+}
+
+.parks-card--linked {
+  position: relative;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.parks-card--linked:hover,
+.parks-card--linked:focus-within {
+  box-shadow: var(--parks-shadow-m);
+  transform: translateY(-2px);
+}
+
+.parks-card__media {
+  background: var(--parks-sand-200);
+}
+
+.parks-card__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.parks-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--parks-space-s);
+  gap: var(--parks-space-3xs);
+}
+
+.parks-card__badge {
+  align-self: flex-start;
+  padding: 0.1rem var(--parks-space-2xs);
+  border-radius: 999px;
+  margin-bottom: var(--parks-space-3xs);
+  background: var(--parks-blue-100);
+  color: var(--parks-blue-700);
+  font-size: var(--parks-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.parks-card__heading {
+  margin: 0;
+  font-size: var(--parks-text-l);
+}
+
+.parks-card__link {
+  color: var(--parks-green-900);
+  text-decoration: none;
+}
+
+/* Stretch the heading link across the whole card so the entire surface is
+   clickable, without adding a second link for assistive technology. */
+.parks-card--linked .parks-card__link::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+
+.parks-card__link:hover,
+.parks-card__link:focus {
+  color: var(--parks-blue-700);
+  text-decoration: underline;
+}
+
+.parks-card__summary {
+  max-width: none;
+  margin: 0;
+  color: var(--parks-color-text-muted);
+  font-size: var(--parks-text-s);
+}

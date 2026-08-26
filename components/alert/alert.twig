@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Alert component. A closed component - no slots.
+ *
+ * A critical alert is announced assertively; the other two severities are
+ * polite, so a page full of notices does not fight with a screen reader.
+ */
+#}
+<div class="parks-alert parks-alert--{{ severity|default('info') }}"
+     role="{{ severity == 'critical' ? 'alert' : 'status' }}">
+  <h2 class="parks-alert__heading">{{ heading }}</h2>
+
+  {% if body %}
+    {# Rich-text prop - see the note in hero.twig. #}
+    <div class="parks-alert__body">{{ body is iterable ? body : body|raw }}</div>
+  {% endif %}
+</div>

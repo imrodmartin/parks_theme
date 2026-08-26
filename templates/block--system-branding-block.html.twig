@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Site branding block for Parks Theme.
+ *
+ * Exercise 6.2.1 places this block in the Header region, so it needs to look
+ * deliberate rather than inherit core's unstyled default.
+ */
+#}
+<div{{ attributes.addClass('parks-block', 'parks-branding') }}>
+  {% if site_logo %}
+    <a href="{{ path('<front>') }}" rel="home" class="parks-branding__logo">
+      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" />
+    </a>
+  {% endif %}
+  {% if site_name or site_slogan %}
+    <div class="parks-branding__text">
+      {% if site_name %}
+        <div class="parks-branding__name">
+          <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
+        </div>
+      {% endif %}
+      {% if site_slogan %}
+        <div class="parks-branding__slogan">{{ site_slogan }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

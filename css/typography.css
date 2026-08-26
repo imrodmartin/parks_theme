@@ -1,0 +1,120 @@
+/**
+ * @file
+ * Headings, prose rhythm and small text utilities for Parks Theme.
+ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--parks-space-xs);
+  font-family: var(--parks-font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--parks-green-900);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--parks-text-2xl);
+}
+
+h2 {
+  font-size: var(--parks-text-xl);
+}
+
+h3 {
+  font-size: var(--parks-text-l);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--parks-text-m);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+table {
+  margin: 0 0 var(--parks-space-s);
+}
+
+p,
+li {
+  max-width: var(--parks-measure);
+}
+
+blockquote {
+  padding-left: var(--parks-space-s);
+  border-left: 4px solid var(--parks-green-500);
+  color: var(--parks-color-text-muted);
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--parks-space-2xs) var(--parks-space-xs);
+  border-bottom: 1px solid var(--parks-color-border);
+  text-align: left;
+}
+
+th {
+  color: var(--parks-green-900);
+}
+
+/* Shared button treatment. Components reuse these two classes rather than
+   each inventing their own button styles. */
+.parks-button {
+  display: inline-block;
+  padding: var(--parks-space-2xs) var(--parks-space-m);
+  border: 2px solid transparent;
+  border-radius: var(--parks-radius-m);
+  background: var(--parks-green-700);
+  color: #fff;
+  font-size: var(--parks-text-s);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.parks-button:hover,
+.parks-button:focus {
+  background: var(--parks-green-900);
+  color: #fff;
+}
+
+.parks-button--secondary {
+  border-color: currentcolor;
+  background: transparent;
+  color: var(--parks-green-700);
+}
+
+.parks-button--secondary:hover,
+.parks-button--secondary:focus {
+  background: var(--parks-green-100);
+  color: var(--parks-green-900);
+}
+
+.parks-eyebrow {
+  margin: 0 0 var(--parks-space-3xs);
+  color: var(--parks-color-text-muted);
+  font-size: var(--parks-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

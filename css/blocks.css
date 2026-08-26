@@ -1,0 +1,102 @@
+/**
+ * @file
+ * Block chrome and site branding for Parks Theme.
+ */
+
+.parks-block + .parks-block {
+  margin-top: var(--parks-space-m);
+}
+
+/* ...but not where blocks sit side by side in a flex row. */
+.parks-header__inner .parks-block + .parks-block,
+.parks-nav__inner .parks-block + .parks-block {
+  margin-top: 0;
+}
+
+/**
+ * The user account menu floats to the end of whatever region it is placed in.
+ *
+ * This is keyed to the block plugin (`system_menu_block:account`) rather than
+ * to the block's config id, so it survives a site builder moving the block from
+ * Secondary menu to Header, Footer, or anywhere else, and it applies to a
+ * second copy of the block if one is ever placed. The class comes from
+ * templates/block--system-menu-block.html.twig.
+ *
+ * Note the class name: `clean_class` STRIPS the colon in the plugin id
+ * `system_menu_block:account` rather than converting it to a hyphen, so the
+ * result is `block-system-menu-blockaccount`, not `...-block-account`. That is
+ * the same class Classy and Olivero generate, so it is conventional rather than
+ * a quirk of this theme, but it does not read the way you would expect.
+ *
+ * Three declarations because a region's container can be laid out three ways:
+ */
+.block-system-menu-blockaccount {
+  /* flex containers (header, both nav bars) and normal block flow */
+  margin-inline-start: auto;
+  /* grid containers (the footer). justify-self alone would only push the block
+     to the end of its own track, which is not the same as the right of the
+     region, so it is also placed into the last track. */
+  justify-self: end;
+  grid-column: -2 / -1;
+  /* normal block flow needs a shrink-to-fit width, or margin-inline-start:auto
+     has nothing to push against and the block silently stays full width */
+  width: fit-content;
+}
+
+.parks-block__title {
+  margin-bottom: var(--parks-space-2xs);
+  font-size: var(--parks-text-l);
+}
+
+/* Sidebar blocks read as a stack of quiet panels. */
+.parks-region--sidebar-first .parks-block,
+.parks-region--sidebar-second .parks-block {
+  padding: var(--parks-space-s);
+  border: 1px solid var(--parks-color-border);
+  border-radius: var(--parks-radius-m);
+  background: var(--parks-sand-100);
+}
+
+.parks-region--sidebar-first .parks-block__title,
+.parks-region--sidebar-second .parks-block__title {
+  font-size: var(--parks-text-m);
+}
+
+.parks-region--sidebar-first ul,
+.parks-region--sidebar-second ul {
+  padding-left: var(--parks-space-s);
+}
+
+/* Site branding block. */
+.parks-branding {
+  display: flex;
+  align-items: center;
+  gap: var(--parks-space-xs);
+}
+
+.parks-branding__logo img {
+  width: auto;
+  height: 2.75rem;
+}
+
+.parks-branding__name {
+  margin: 0;
+  font-size: var(--parks-text-l);
+  line-height: 1.15;
+}
+
+.parks-branding__name a {
+  color: var(--parks-green-900);
+  text-decoration: none;
+}
+
+.parks-branding__slogan {
+  margin: 0;
+  color: var(--parks-color-text-muted);
+  font-size: var(--parks-text-s);
+}
+
+/* Node teasers stack with breathing room in listings. */
+.parks-teaser + .parks-teaser {
+  margin-top: var(--parks-space-m);
+}

@@ -1,0 +1,60 @@
+/**
+ * @file
+ * Section component styles.
+ */
+
+.parks-section {
+  padding-block: var(--parks-space-l);
+}
+
+.parks-section--bg-default {
+  background: transparent;
+}
+
+.parks-section--bg-sand {
+  background: var(--parks-sand-100);
+}
+
+.parks-section--bg-green {
+  background: var(--parks-green-900);
+  color: #fff;
+}
+
+.parks-section--bg-green :is(h1, h2, h3, h4, h5, h6),
+.parks-section--bg-green a {
+  color: #fff;
+}
+
+.parks-section__inner {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--parks-space-s);
+}
+
+.parks-section__inner--narrow {
+  max-width: var(--parks-width-narrow);
+}
+
+.parks-section__inner--normal {
+  max-width: var(--parks-width-normal);
+}
+
+.parks-section__inner--wide {
+  max-width: var(--parks-width-wide);
+}
+
+.parks-section__inner--split {
+  display: grid;
+  gap: var(--parks-space-l);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .parks-section__inner--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.parks-section__column > :last-child {
+  margin-bottom: 0;
+}

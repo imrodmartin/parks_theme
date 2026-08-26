@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Card grid component. A container: everything visible inside it comes from
+ * the components nested in the `cards` slot.
+ */
+#}
+<section class="parks-card-grid parks-card-grid--{{ columns|default('3') }}-up">
+  {% if heading %}
+    <h2 class="parks-card-grid__heading">{{ heading }}</h2>
+  {% endif %}
+
+  <div class="parks-card-grid__items">
+    {{ cards }}
+  </div>
+</section>

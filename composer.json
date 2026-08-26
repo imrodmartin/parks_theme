@@ -1,0 +1,15 @@
+{
+    "name": "imrodmartin/parks_theme",
+    "description": "Parks Theme: the front-end theme for the Acquia Drupal 12 Site Building course. A standalone theme with no base theme and no build step, shipping seven Single Directory Components.",
+    "type": "drupal-custom-theme",
+    "keywords": ["Drupal", "theme", "SDC", "training"],
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/imrodmartin/parks_theme",
+    "support": {
+        "issues": "https://github.com/imrodmartin/parks_theme/issues",
+        "source": "https://github.com/imrodmartin/parks_theme"
+    },
+    "require": {
+        "drupal/core": "^11 || ^12"
+    }
+}

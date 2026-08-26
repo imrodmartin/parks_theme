@@ -1,0 +1,47 @@
+{#
+/**
+ * @file
+ * Menu block for Parks Theme.
+ *
+ * Based on core's block--system-menu-block.html.twig. The only change is the
+ * two classes added below.
+ *
+ * Menu blocks do NOT go through this theme's block.html.twig: the template
+ * suggestion `block--system-menu-block` is more specific, so core's version
+ * wins and the block arrives with no theme classes at all. That leaves the
+ * block's config id (`#block-parks-theme-account-menu`) as the only handle,
+ * which is a brittle thing to style against.
+ *
+ * Adding `block-{{ plugin_id|clean_class }}` gives every menu block a class
+ * describing WHAT IT IS rather than which config entity produced it, so a rule
+ * written against it keeps working when a site builder moves the block to a
+ * different region, or places a second copy of it.
+ *
+ * For the account menu that class is `block-system-menu-blockaccount` - note
+ * that `clean_class` strips the colon in `system_menu_block:account` rather
+ * than hyphenating it. See css/blocks.css, where it is floated to the end of
+ * its region.
+ */
+#}
+{% set heading_id = attributes.id ~ '-menu'|clean_id %}
+{%
+  set classes = [
+    'parks-block',
+    'parks-menu-block',
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<nav aria-labelledby="{{ heading_id }}"{{ attributes.addClass(classes)|without('role', 'aria-labelledby') }}>
+  {# Label. If not displayed, we still provide it for screen readers. #}
+  {% if not configuration.label_display %}
+    {% set title_attributes = title_attributes.addClass('visually-hidden') %}
+  {% endif %}
+  {{ title_prefix }}
+  <h2{{ title_attributes.setAttribute('id', heading_id) }}>{{ configuration.label }}</h2>
+  {{ title_suffix }}
+
+  {# Menu. #}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</nav>

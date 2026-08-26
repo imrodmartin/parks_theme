@@ -1,0 +1,92 @@
+/**
+ * @file
+ * Hero component styles.
+ */
+
+.parks-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--parks-radius-l);
+  margin-bottom: var(--parks-space-l);
+  background: var(--parks-green-900);
+  color: #fff;
+}
+
+.parks-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.parks-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.parks-hero__inner {
+  position: relative;
+  padding: var(--parks-space-xl) var(--parks-space-m);
+}
+
+@media (min-width: 40rem) {
+  .parks-hero__inner {
+    padding: var(--parks-space-2xl) var(--parks-space-xl);
+  }
+}
+
+.parks-hero__heading {
+  margin: 0 0 var(--parks-space-xs);
+  color: #fff;
+  font-size: var(--parks-text-2xl);
+}
+
+@media (min-width: 40rem) {
+  .parks-hero__heading {
+    font-size: var(--parks-text-3xl);
+  }
+}
+
+.parks-hero__body {
+  max-width: 46ch;
+  font-size: var(--parks-text-l);
+}
+
+.parks-hero__body p {
+  max-width: none;
+  margin-bottom: var(--parks-space-2xs);
+}
+
+.parks-hero__body :last-child {
+  margin-bottom: 0;
+}
+
+.parks-hero__extra {
+  margin-top: var(--parks-space-m);
+}
+
+.parks-hero__actions {
+  max-width: none;
+  margin: var(--parks-space-m) 0 0;
+}
+
+.parks-hero .parks-button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--parks-green-900);
+}
+
+.parks-hero .parks-button:hover,
+.parks-hero .parks-button:focus {
+  background: var(--parks-green-100);
+  color: var(--parks-green-900);
+}
+
+/* Centred variant. */
+.parks-hero--center {
+  text-align: center;
+}
+
+.parks-hero--center .parks-hero__body {
+  margin-inline: auto;
+}

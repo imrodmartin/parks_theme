@@ -1,0 +1,166 @@
+/**
+ * @file
+ * Design tokens and a light reset for Parks Theme.
+ *
+ * Every component in components/ consumes the custom properties declared
+ * here, so the whole palette can be changed from this one file.
+ */
+
+:root {
+  /* Palette. Forest green for chrome, water blue for accents, warm sand for
+     quiet backgrounds. Contrast against white is AA or better throughout. */
+  --parks-green-900: #12321f;
+  --parks-green-700: #1c5334;
+  --parks-green-500: #2f7d4f;
+  --parks-green-100: #e3f0e8;
+
+  --parks-blue-700: #10556e;
+  --parks-blue-500: #1b7fa3;
+  --parks-blue-100: #e2f1f7;
+
+  --parks-sand-100: #f7f4ed;
+  --parks-sand-200: #ece5d6;
+
+  --parks-amber-700: #7a4c05;
+  --parks-amber-100: #fdf0d5;
+  --parks-red-700: #8a1f16;
+  --parks-red-100: #fbe6e4;
+
+  --parks-ink: #1d2321;
+  --parks-ink-muted: #55605b;
+  --parks-rule: #d8ded9;
+  --parks-page: #ffffff;
+
+  /* Semantic aliases. Components reference these, not the raw palette. */
+  --parks-color-text: var(--parks-ink);
+  --parks-color-text-muted: var(--parks-ink-muted);
+  --parks-color-link: var(--parks-blue-700);
+  --parks-color-link-hover: var(--parks-green-700);
+  --parks-color-surface: var(--parks-page);
+  --parks-color-border: var(--parks-rule);
+  --parks-color-focus: var(--parks-blue-500);
+
+  /* Spacing scale. */
+  --parks-space-3xs: 0.25rem;
+  --parks-space-2xs: 0.5rem;
+  --parks-space-xs: 0.75rem;
+  --parks-space-s: 1rem;
+  --parks-space-m: 1.5rem;
+  --parks-space-l: 2rem;
+  --parks-space-xl: 3rem;
+  --parks-space-2xl: 4.5rem;
+
+  /* Type scale. */
+  --parks-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --parks-font-heading: var(--parks-font-body);
+  --parks-text-xs: 0.8125rem;
+  --parks-text-s: 0.9375rem;
+  --parks-text-m: 1.0625rem;
+  --parks-text-l: 1.375rem;
+  --parks-text-xl: 1.75rem;
+  --parks-text-2xl: 2.25rem;
+  --parks-text-3xl: 3rem;
+
+  /* Shape. */
+  --parks-radius-s: 3px;
+  --parks-radius-m: 6px;
+  --parks-radius-l: 12px;
+  --parks-shadow-s: 0 1px 2px rgb(18 50 31 / 8%);
+  --parks-shadow-m: 0 2px 10px rgb(18 50 31 / 10%);
+
+  /* Measure and page width. */
+  --parks-measure: 68ch;
+  --parks-width-wide: 78rem;
+  --parks-width-normal: 62rem;
+  --parks-width-narrow: 44rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--parks-color-surface);
+  color: var(--parks-color-text);
+  font-family: var(--parks-font-body);
+  font-size: var(--parks-text-m);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+picture,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--parks-color-link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover,
+a:focus {
+  color: var(--parks-color-link-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--parks-color-focus);
+  outline-offset: 2px;
+}
+
+/**
+ * Regions are transparent to layout.
+ *
+ * page.html.twig puts the flex/grid container class on the element that wraps
+ * a region, and region.html.twig prints one more div inside it. Without this
+ * the blocks would all sit in a single flex/grid item. `display: contents`
+ * promotes them to direct children of the container. The div carries no
+ * background, border or spacing of its own, so nothing visual is lost.
+ */
+.parks-region {
+  display: contents;
+}
+
+/* Visually hidden, matching core's utility so Drupal markup behaves. */
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
+}
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus-within {
+  position: static !important;
+  overflow: visible;
+  clip: auto;
+  width: auto;
+  height: auto;
+}
+
+/* Core emits the skip link; give it a visible treatment once focused. */
+.visually-hidden.focusable:focus {
+  z-index: 50;
+  padding: var(--parks-space-2xs) var(--parks-space-s);
+  background: var(--parks-green-900);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,41 @@
+/**
+ * @file
+ * Stat band component styles.
+ */
+
+.parks-stat-band {
+  padding: var(--parks-space-l) var(--parks-space-m);
+  border-radius: var(--parks-radius-l);
+  margin-bottom: var(--parks-space-l);
+  background: var(--parks-green-100);
+  text-align: center;
+}
+
+.parks-stat-band__heading {
+  margin-bottom: var(--parks-space-m);
+}
+
+.parks-stat-band__items {
+  display: grid;
+  gap: var(--parks-space-m);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+.parks-stat-band__items p {
+  max-width: none;
+  margin: 0;
+}
+
+/* The first line of each nested figure reads as the number. Keeping this in
+   the band rather than in a dedicated component means any block can be
+   dropped into the slot and still look right. */
+.parks-stat-band__items :is(h2, h3, h4) {
+  margin: 0;
+  color: var(--parks-green-700);
+  font-size: var(--parks-text-2xl);
+  line-height: 1.1;
+}
+
+.parks-stat-band__items .parks-block {
+  margin-top: 0;
+}

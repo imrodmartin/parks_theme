@@ -1,0 +1,25 @@
+name: Stat band
+status: stable
+group: Parks
+description: >
+  A row of headline figures - programs offered, facilities, registrations.
+  A container component: the figures themselves are nested in the "stats"
+  slot rather than typed into props.
+
+props:
+  type: object
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: An optional heading above the figures.
+      examples:
+        - 'Parks and Recreation by the numbers'
+
+slots:
+  stats:
+    title: Stats
+    description: >
+      Drop the individual figures here - one component or block per figure.

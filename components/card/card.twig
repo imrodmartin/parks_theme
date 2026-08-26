@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Card component.
+ *
+ * A closed component - everything it shows comes from a prop. The whole card
+ * is clickable when `url` is set, via a stretched link over the heading, so
+ * screen readers still announce a single sensible link target.
+ */
+#}
+<article class="parks-card{{ url ? ' parks-card--linked' }}">
+  {% if image.src %}
+    <div class="parks-card__media">
+      <img src="{{ image.src }}"
+           alt="{{ image.alt }}"
+           {% if image.width %}width="{{ image.width }}"{% endif %}
+           {% if image.height %}height="{{ image.height }}"{% endif %}
+           loading="lazy" />
+    </div>
+  {% endif %}
+
+  <div class="parks-card__body">
+    {% if badge %}
+      <span class="parks-card__badge">{{ badge }}</span>
+    {% endif %}
+
+    <h3 class="parks-card__heading">
+      {% if url %}
+        <a href="{{ url }}" class="parks-card__link">{{ heading }}</a>
+      {% else %}
+        {{ heading }}
+      {% endif %}
+    </h3>
+
+    {% if summary %}
+      <p class="parks-card__summary">{{ summary }}</p>
+    {% endif %}
+  </div>
+</article>

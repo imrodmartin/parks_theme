@@ -1,0 +1,59 @@
+/**
+ * @file
+ * Alert component styles.
+ *
+ * Severity is signalled by a border and a heading colour, never by colour
+ * alone - the heading text carries the meaning.
+ */
+
+.parks-alert {
+  padding: var(--parks-space-s) var(--parks-space-m);
+  border: 1px solid transparent;
+  border-left-width: 5px;
+  border-radius: var(--parks-radius-m);
+  margin-bottom: var(--parks-space-m);
+}
+
+.parks-alert__heading {
+  margin-bottom: var(--parks-space-3xs);
+  font-size: var(--parks-text-m);
+}
+
+.parks-alert__body {
+  font-size: var(--parks-text-s);
+}
+
+.parks-alert__body p {
+  margin-bottom: var(--parks-space-2xs);
+}
+
+.parks-alert__body :last-child {
+  margin-bottom: 0;
+}
+
+.parks-alert--info {
+  border-color: var(--parks-blue-500);
+  background: var(--parks-blue-100);
+}
+
+.parks-alert--info .parks-alert__heading {
+  color: var(--parks-blue-700);
+}
+
+.parks-alert--warning {
+  border-color: var(--parks-amber-700);
+  background: var(--parks-amber-100);
+}
+
+.parks-alert--warning .parks-alert__heading {
+  color: var(--parks-amber-700);
+}
+
+.parks-alert--critical {
+  border-color: var(--parks-red-700);
+  background: var(--parks-red-100);
+}
+
+.parks-alert--critical .parks-alert__heading {
+  color: var(--parks-red-700);
+}

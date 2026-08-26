@@ -1,0 +1,40 @@
+name: Card grid
+status: stable
+group: Parks
+description: >
+  A responsive grid of cards. A container component - it has no content props
+  of its own beyond a heading. Drop card components into its "cards" slot.
+
+props:
+  type: object
+  required:
+    - columns
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: An optional heading above the grid.
+      examples:
+        - 'Popular programs'
+
+    columns:
+      type: string
+      title: Columns
+      description: >
+        How many columns the grid uses at desktop width. It always collapses
+        to a single column on narrow screens.
+      enum:
+        - '2'
+        - '3'
+        - '4'
+      examples:
+        - '3'
+
+slots:
+  cards:
+    title: Cards
+    description: >
+      Drop card components here. A card is a component, not a value, which is
+      why this is a slot and not a prop.

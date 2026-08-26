@@ -1,0 +1,42 @@
+name: Alert
+status: stable
+group: Parks
+description: >
+  A short notice - a closure, a weather warning, a registration deadline.
+  A closed component: everything about it is a prop, so an author fills in
+  fields and gets a finished element that cannot be misused.
+
+props:
+  type: object
+  required:
+    - heading
+    - severity
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: The headline of the notice.
+      examples:
+        - 'Northgate pool closed for maintenance'
+        - 'Registration closes Friday'
+
+    body:
+      type: string
+      title: Body
+      description: The detail of the notice.
+      contentMediaType: text/html
+      examples:
+        - '<p>The pool reopens on Monday. Lap swim moves to Riverside.</p>'
+
+    severity:
+      type: string
+      title: Severity
+      description: How prominently the notice is presented.
+      enum:
+        - info
+        - warning
+        - critical
+      examples:
+        - info

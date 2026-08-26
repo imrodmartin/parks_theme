@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Parks Theme region template.
+ *
+ * page.html.twig already provides the wrapper and the layout class for each
+ * region, so this template only prints content. The wrapper here uses
+ * `display: contents` (see base.css) so that the blocks inside a region become
+ * the direct flex/grid items of the container in page.html.twig - otherwise
+ * every region would collapse into a single cell.
+ *
+ * The element is still printed because contextual links and the
+ * "Demonstrate block regions" overlay both depend on the region attributes.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('parks-region') }}>{{ content }}</div>
+{% endif %}

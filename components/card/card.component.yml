@@ -1,0 +1,100 @@
+# The human-readable name. This is the label an author sees in the
+# component library. Required.
+name: Card
+
+# The status of the component: stable, experimental, deprecated or obsolete.
+status: stable
+
+# The folder this component appears under in the Canvas component library.
+# Omit this and the component lands in a folder called "Other".
+group: Parks
+
+description: >
+  A linked summary card with an optional image and badge. Used in listings
+  and inside the card_grid component.
+
+# ---------------------------------------------------------------------
+# PROPS - typed values. Described with JSON Schema.
+# In Canvas each of these becomes a form field in the sidebar.
+# ---------------------------------------------------------------------
+props:
+  type: object
+
+  # Props named here are required. A required prop MUST have examples,
+  # and the FIRST example is used as its default value.
+  required:
+    - heading
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: The card title. Keep it under about sixty characters.
+      examples:
+        - 'Learn to Swim: Level 1'      # ← first example = the default value
+        - 'Gentle Yoga'
+
+    summary:
+      type: string
+      title: Summary
+      description: One or two sentences describing the program.
+      examples:
+        - 'Water confidence and first strokes for new swimmers.'
+
+    # An image prop written in the VERBOSE schema form - an object with
+    # explicitly declared properties. This form has no dependency on
+    # Canvas. Do not use the $ref shorthand; see A.5.
+    image:
+      type: object
+      title: Image
+      properties:
+        src:
+          type: string
+          format: uri-reference
+        alt:
+          type: string
+        width:
+          type: integer
+        height:
+          type: integer
+      required:
+        - src
+        - alt
+
+    url:
+      type: string
+      format: uri-reference
+      title: Link
+      description: Where the card links to.
+      examples:
+        - '/programs/learn-to-swim-level-1'
+
+    # A fixed list of options. In Canvas this renders as a select list.
+    badge:
+      type: string
+      title: Badge
+      description: An optional status flag shown in the corner of the card.
+      enum:
+        - ''
+        - 'New'
+        - 'Filling fast'
+        - 'Waitlist'
+      examples:
+        - ''
+
+# ---------------------------------------------------------------------
+# SLOTS - places, not values. No type. In Canvas these become drop zones.
+# The card component has none; card_grid's block would look like this:
+#
+# slots:
+#   cards:
+#     title: Cards
+#     description: Drop card components here.
+# ---------------------------------------------------------------------
+
+# Attach an extra library if the component needs one beyond its own
+# automatically-detected card.css and card.js.
+libraryOverrides:
+  dependencies:
+    - core/drupal

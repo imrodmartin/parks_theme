@@ -1,0 +1,47 @@
+name: Section
+status: stable
+group: Parks
+description: >
+  A full-width band with an optional background and a choice of widths. Pure
+  layout - it has no content props at all. Everything visible inside it comes
+  from the components nested in its two slots.
+
+props:
+  type: object
+  required:
+    - background
+    - width
+
+  properties:
+
+    background:
+      type: string
+      title: Background
+      description: The band's background treatment.
+      enum:
+        - default
+        - sand
+        - green
+      examples:
+        - default
+
+    width:
+      type: string
+      title: Width
+      description: How wide the content inside the band is allowed to run.
+      enum:
+        - narrow
+        - normal
+        - wide
+      examples:
+        - normal
+
+slots:
+  column_one:
+    title: Column one
+    description: The first column. Used on its own for a full-width band.
+  column_two:
+    title: Column two
+    description: >
+      The second column. Leave it empty and column one runs the full width of
+      the band.

@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Call to action component. A closed component - no slots.
+ */
+#}
+<div class="parks-cta">
+  <div class="parks-cta__text">
+    <h2 class="parks-cta__heading">{{ heading }}</h2>
+
+    {% if body %}
+      {# Rich-text prop - see the note in hero.twig. #}
+      <div class="parks-cta__body">{{ body is iterable ? body : body|raw }}</div>
+    {% endif %}
+  </div>
+
+  <p class="parks-cta__actions">
+    <a href="{{ button_url }}" class="parks-button">{{ button_label }}</a>
+  </p>
+</div>

@@ -1,0 +1,47 @@
+name: Call to action
+status: stable
+group: Parks
+description: >
+  A closing prompt with a single button - "Register now", "Find a facility".
+  A closed component: everything about it is a prop, and it cannot contain
+  anything else.
+
+props:
+  type: object
+  required:
+    - heading
+    - button_label
+    - button_url
+
+  properties:
+
+    heading:
+      type: string
+      title: Heading
+      description: The prompt.
+      examples:
+        - 'Ready to register?'
+
+    body:
+      type: string
+      title: Body
+      description: A sentence of supporting detail.
+      contentMediaType: text/html
+      examples:
+        - '<p>Registration opens six weeks before each session begins.</p>'
+
+    button_label:
+      type: string
+      title: Button label
+      description: The text on the button. Say what happens next.
+      examples:
+        - 'Browse programs'
+        - 'Find a facility'
+
+    button_url:
+      type: string
+      format: uri-reference
+      title: Button link
+      description: Where the button points.
+      examples:
+        - '/programs'

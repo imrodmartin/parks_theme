@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Hero component.
+ *
+ * Both a closed and a container component: props cover the normal case, and
+ * the `extra` slot handles the exceptions.
+ */
+#}
+<section class="parks-hero parks-hero--{{ alignment|default('left') }}{{ image.src ? ' parks-hero--has-image' }}">
+  {% if image.src %}
+    <div class="parks-hero__media">
+      <img src="{{ image.src }}"
+           alt="{{ image.alt }}"
+           {% if image.width %}width="{{ image.width }}"{% endif %}
+           {% if image.height %}height="{{ image.height }}"{% endif %} />
+    </div>
+  {% endif %}
+
+  <div class="parks-hero__inner">
+    {# h2, not h1: a hero is placed into a layout that almost always already
+       has a Page title block supplying the h1, and two h1s on a page is an
+       accessibility problem. It is styled at hero scale regardless. #}
+    <h2 class="parks-hero__heading">{{ heading }}</h2>
+
+    {% if body %}
+      {# `body` is a rich-text prop (contentMediaType: text/html). Depending on
+         what supplies it, it arrives as a render array, a Markup object, or a
+         plain HTML string - and only the last of those would be escaped by
+         Twig's autoescaping, which would print the tags. #}
+      <div class="parks-hero__body">{{ body is iterable ? body : body|raw }}</div>
+    {% endif %}
+
+    {% if extra %}
+      <div class="parks-hero__extra">{{ extra }}</div>
+    {% endif %}
+
+    {% if cta_url %}
+      <p class="parks-hero__actions">
+        {# The component spec gives the hero a cta_url but no label prop, so the
+           label is fixed here. Use the cta component when the wording matters. #}
+        <a href="{{ cta_url }}" class="parks-button">{{ 'Learn more'|t }}</a>
+      </p>
+    {% endif %}
+  </div>
+</section>

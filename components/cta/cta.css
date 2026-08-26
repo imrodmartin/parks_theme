@@ -1,0 +1,38 @@
+/**
+ * @file
+ * Call to action component styles.
+ */
+
+.parks-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--parks-space-m);
+  padding: var(--parks-space-m) var(--parks-space-l);
+  border: 1px solid var(--parks-green-500);
+  border-radius: var(--parks-radius-l);
+  margin-bottom: var(--parks-space-l);
+  background: var(--parks-green-100);
+}
+
+.parks-cta__text {
+  flex: 1 1 20rem;
+}
+
+.parks-cta__heading {
+  margin-bottom: var(--parks-space-3xs);
+  font-size: var(--parks-text-l);
+}
+
+.parks-cta__body p {
+  margin-bottom: 0;
+  color: var(--parks-color-text-muted);
+  font-size: var(--parks-text-s);
+}
+
+.parks-cta__actions {
+  max-width: none;
+  margin: 0;
+  flex: 0 0 auto;
+}

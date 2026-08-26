@@ -1,0 +1,108 @@
+{#
+/**
+ * @file
+ * Parks Theme page template.
+ *
+ * Renders the twelve regions declared in parks_theme.info.yml. The region
+ * list is quoted as authoritative in Appendix A section A.3 of the course
+ * manual, and "Demonstrate block regions" on /admin/structure/block is a
+ * screenshot target in exercise 6.1.1 - every region must be visible when
+ * it holds content.
+ *
+ * page_top and page_bottom carry structural markup only and are printed
+ * outside the visible page shell.
+ */
+#}
+{{ page.page_top }}
+
+<div class="parks-page">
+
+  {% if page.header %}
+    <header class="parks-header" role="banner">
+      <div class="parks-container parks-header__inner parks-region--header">
+        {{ page.header }}
+      </div>
+    </header>
+  {% endif %}
+
+  {% if page.primary_menu %}
+    <nav class="parks-nav parks-nav--primary" role="navigation" aria-label="{{ 'Main navigation'|t }}">
+      <div class="parks-container parks-nav__inner">
+        <button type="button"
+                class="parks-nav__toggle"
+                data-parks-nav-toggle
+                aria-expanded="false">{{ 'Menu'|t }}</button>
+        <div class="parks-region--primary-menu">
+          {{ page.primary_menu }}
+        </div>
+      </div>
+    </nav>
+  {% endif %}
+
+  {% if page.secondary_menu %}
+    <nav class="parks-nav parks-nav--secondary" role="navigation" aria-label="{{ 'Secondary navigation'|t }}">
+      <div class="parks-container parks-nav__inner parks-region--secondary-menu">
+        {{ page.secondary_menu }}
+      </div>
+    </nav>
+  {% endif %}
+
+  {% if page.breadcrumb %}
+    <div class="parks-breadcrumb">
+      <div class="parks-container parks-region--breadcrumb">
+        {{ page.breadcrumb }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if page.highlighted %}
+    <div class="parks-highlighted">
+      <div class="parks-container parks-region--highlighted">
+        {{ page.highlighted }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if page.help %}
+    <div class="parks-help">
+      <div class="parks-container parks-region--help">
+        {{ page.help }}
+      </div>
+    </div>
+  {% endif %}
+
+  <main class="parks-main" role="main">
+    {# Core's html.html.twig emits the skip link and points it here. #}
+    <a id="main-content" tabindex="-1"></a>
+    <div class="parks-container parks-main__inner{{ page.sidebar_first ? ' has-sidebar-first' }}{{ page.sidebar_second ? ' has-sidebar-second' }}">
+
+      {% if page.sidebar_first %}
+        <aside class="parks-region--sidebar-first" role="complementary" aria-label="{{ 'Sidebar first'|t }}">
+          {{ page.sidebar_first }}
+        </aside>
+      {% endif %}
+
+      <div class="parks-region--content">
+        {{ page.content }}
+      </div>
+
+      {% if page.sidebar_second %}
+        <aside class="parks-region--sidebar-second" role="complementary" aria-label="{{ 'Sidebar second'|t }}">
+          {{ page.sidebar_second }}
+        </aside>
+      {% endif %}
+
+    </div>
+  </main>
+
+  {% if page.footer %}
+    <footer class="parks-footer" role="contentinfo">
+      <div class="parks-container parks-region--footer">
+        {{ page.footer }}
+      </div>
+    </footer>
+  {% endif %}
+
+</div>
+
+{{ page.page_bottom }}

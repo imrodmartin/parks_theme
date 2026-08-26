@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Section component. Pure layout, two slots wide.
+ *
+ * When column_two is empty the band collapses to a single column, so the
+ * same component serves both the full-width and the split case.
+ */
+#}
+<section class="parks-section parks-section--bg-{{ background|default('default') }}">
+  <div class="parks-section__inner parks-section__inner--{{ width|default('normal') }}{{ column_two ? ' parks-section__inner--split' }}">
+    <div class="parks-section__column">
+      {{ column_one }}
+    </div>
+
+    {% if column_two %}
+      <div class="parks-section__column">
+        {{ column_two }}
+      </div>
+    {% endif %}
+  </div>
+</section>

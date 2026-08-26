@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Parks Theme block template.
+ *
+ * Blocks placed through Block layout (Module 6.2, 6.3) and through Layout
+ * Builder (6.12, 6.13) both land here. The title is optional because most
+ * exercises uncheck "Display title".
+ */
+#}
+<div{{ attributes.addClass('parks-block') }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('parks-block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

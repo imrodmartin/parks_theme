@@ -1,0 +1,259 @@
+/**
+ * @file
+ * Page skeleton and region layout for Parks Theme.
+ *
+ * The twelve regions declared in parks_theme.info.yml are laid out here.
+ * "Demonstrate block regions" at /admin/structure/block relies on every
+ * region being visible when it has content, so nothing here hides a region.
+ */
+
+.parks-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.parks-container {
+  width: 100%;
+  max-width: var(--parks-width-wide);
+  margin-inline: auto;
+  padding-inline: var(--parks-space-s);
+}
+
+@media (min-width: 40rem) {
+  .parks-container {
+    padding-inline: var(--parks-space-m);
+  }
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.parks-header {
+  border-bottom: 1px solid var(--parks-color-border);
+  background: var(--parks-page);
+}
+
+.parks-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--parks-space-m);
+  padding-block: var(--parks-space-s);
+  flex-wrap: wrap;
+}
+
+.parks-header__inner > * {
+  min-width: 0;
+}
+
+/* -------------------------------------------------------- Navigation bar */
+
+.parks-nav {
+  background: var(--parks-green-700);
+  color: #fff;
+}
+
+.parks-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--parks-space-m);
+  padding-block: var(--parks-space-2xs);
+  flex-wrap: wrap;
+}
+
+/**
+ * Menu list styling.
+ *
+ * Every selector below excludes `.contextual-links` and uses the child
+ * combinator. Drupal injects contextual link markup (the pencil menu) INSIDE
+ * any block, as `<div class="contextual"><ul class="contextual-links">`, so a
+ * bare `.parks-nav ul` also matches that list. Core hides it with
+ * `.contextual-links { display: none }`, which is specificity 0,1,0 — a plain
+ * `.parks-nav ul` is 0,1,1 and wins, leaving every contextual dropdown stuck
+ * open on the page. Keep the exclusion when you edit these rules.
+ */
+.parks-nav ul:not(.contextual-links) > li > a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.parks-nav ul:not(.contextual-links) > li > a:hover,
+.parks-nav ul:not(.contextual-links) > li > a:focus {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.parks-nav ul:not(.contextual-links) {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: var(--parks-space-s);
+  list-style: none;
+}
+
+.parks-nav ul:not(.contextual-links) > li {
+  max-width: none;
+}
+
+/**
+ * The primary menu region needs its own wrapper element, because the mobile
+ * toggle has to have something to show and hide. That wrapper is a flex item of
+ * .parks-nav__inner, so by default it shrink-wraps its content, and any block
+ * inside it has no free space to align into.
+ *
+ * Letting it grow, and making it a flex row in its own right, means blocks
+ * placed in Primary menu sit side by side and can align themselves. Without
+ * this, a block asking to float right in this region has nothing to push
+ * against and silently stays on the left.
+ *
+ * The narrow-viewport rules below override the display, so the menu still
+ * collapses behind the toggle.
+ */
+.parks-nav--primary .parks-region--primary-menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--parks-space-m);
+}
+
+.parks-nav--secondary {
+  background: var(--parks-green-900);
+  font-size: var(--parks-text-s);
+}
+
+/* The toggle only appears on narrow viewports; parks.js wires it up. */
+.parks-nav__toggle {
+  display: none;
+  padding: var(--parks-space-2xs) var(--parks-space-xs);
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: var(--parks-radius-s);
+  margin-block: var(--parks-space-2xs);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: var(--parks-text-s);
+  cursor: pointer;
+}
+
+@media (max-width: 39.99rem) {
+  .parks-nav--primary .parks-nav__toggle {
+    display: block;
+  }
+
+  .parks-nav--primary .parks-region--primary-menu {
+    display: none;
+    width: 100%;
+  }
+
+  .parks-nav--primary.is-open .parks-region--primary-menu {
+    display: block;
+  }
+
+  .parks-nav ul:not(.contextual-links) {
+    flex-direction: column;
+    gap: var(--parks-space-2xs);
+  }
+}
+
+/* ------------------------------------------------- Breadcrumb, highlighted */
+
+.parks-breadcrumb {
+  padding-block: var(--parks-space-2xs);
+  border-bottom: 1px solid var(--parks-color-border);
+  font-size: var(--parks-text-s);
+}
+
+/* Child combinators here for the same reason as the nav rules above: without
+   them, the separator would be injected before every contextual link item. */
+.parks-breadcrumb ol:not(.contextual-links) {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: var(--parks-space-2xs);
+  list-style: none;
+}
+
+.parks-breadcrumb ol:not(.contextual-links) > li {
+  max-width: none;
+}
+
+.parks-breadcrumb ol:not(.contextual-links) > li + li::before {
+  content: '/';
+  margin-right: var(--parks-space-2xs);
+  color: var(--parks-color-text-muted);
+}
+
+.parks-highlighted {
+  padding-block: var(--parks-space-s);
+  background: var(--parks-sand-100);
+}
+
+.parks-help {
+  padding-block: var(--parks-space-s);
+}
+
+/* -------------------------------------------------------- Main + sidebars */
+
+.parks-main {
+  flex: 1 0 auto;
+  padding-block: var(--parks-space-l) var(--parks-space-xl);
+}
+
+.parks-main__inner {
+  display: grid;
+  gap: var(--parks-space-l);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+  .parks-main__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .parks-main__inner.has-sidebar-first {
+    grid-template-columns: 18rem 1fr;
+  }
+
+  .parks-main__inner.has-sidebar-second {
+    grid-template-columns: 1fr 18rem;
+  }
+
+  .parks-main__inner.has-sidebar-first.has-sidebar-second {
+    grid-template-columns: 16rem 1fr 16rem;
+  }
+
+  .parks-main__inner.has-sidebar-first .parks-region--sidebar-first {
+    order: -1;
+  }
+}
+
+.parks-region--content > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.parks-footer {
+  padding-block: var(--parks-space-l);
+  background: var(--parks-green-900);
+  color: #fff;
+}
+
+.parks-footer a {
+  color: #fff;
+}
+
+.parks-footer h2,
+.parks-footer h3 {
+  color: #fff;
+}
+
+.parks-footer .parks-region--footer {
+  display: grid;
+  gap: var(--parks-space-l);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
