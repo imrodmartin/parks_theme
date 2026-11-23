@@ -10,6 +10,6 @@
         "source": "https://github.com/imrodmartin/parks_theme"
     },
     "require": {
-        "drupal/core": "^11 || ^12"
+        "drupal/core": "^11.3 || ^12"
     }
 }

@@ -11,6 +11,10 @@
   {% endif %}
 
   <div class="parks-card-grid__items">
-    {{ cards }}
+    {# The Twig block lets a template fill the slot with {% embed %}. Without
+       it, embed has nothing to replace and the grid renders empty. #}
+    {% block cards %}
+      {{ cards }}
+    {% endblock %}
   </div>
 </section>

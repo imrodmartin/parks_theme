@@ -43,3 +43,11 @@
 .parks-card-grid__items > div > .parks-card {
   height: 100%;
 }
+
+/* Grid items sit in the grid's gap. Cancel the stacked-list spacing that
+   blocks.css gives consecutive teasers, which would push every card after
+   the first one down. */
+.parks-card-grid__items > * + *,
+.parks-card-grid__items > .parks-teaser + .parks-teaser {
+  margin-top: 0;
+}

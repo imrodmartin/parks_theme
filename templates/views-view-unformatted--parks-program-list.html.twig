@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Program list rows, rendered through the card_grid component.
+ *
+ * Each row is a Program teaser, which node--program--teaser.html.twig
+ * already renders as a card. This template puts them in the grid's
+ * cards slot. The Program list view (parks_program_list, at /program-list)
+ * comes from the parks_theming_setup recipe used in the Layout and Theming
+ * course. On a site without that view this template is never used.
+ */
+#}
+{% embed 'parks_theme:card_grid' with { columns: '3' } %}
+  {% block cards %}
+    {% for row in rows %}
+      {{ row.content }}
+    {% endfor %}
+  {% endblock %}
+{% endembed %}

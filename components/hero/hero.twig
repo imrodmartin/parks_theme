@@ -18,9 +18,10 @@
   {% endif %}
 
   <div class="parks-hero__inner">
-    {# h2, not h1: a hero is placed into a layout that almost always already
-       has a Page title block supplying the h1, and two h1s on a page is an
-       accessibility problem. It is styled at hero scale regardless. #}
+    {# h2, not h1: Parks uses one h1 per page, supplied by the Page title
+       block, as a design-system convention. WCAG doesn't require exactly one
+       h1, but headings should reflect the page's structure. The hero is
+       styled at hero scale regardless of its level. #}
     <h2 class="parks-hero__heading">{{ heading }}</h2>
 
     {% if body %}
@@ -31,8 +32,12 @@
       <div class="parks-hero__body">{{ body is iterable ? body : body|raw }}</div>
     {% endif %}
 
-    {% if extra %}
-      <div class="parks-hero__extra">{{ extra }}</div>
+    {# Wrapped in a Twig block so the slot can also be filled with {% embed %}.
+       The output is captured first so the wrapper only prints when there is
+       something in it, however the slot was filled. #}
+    {% set extra_output %}{% block extra %}{{ extra }}{% endblock %}{% endset %}
+    {% if extra_output|trim is not empty %}
+      <div class="parks-hero__extra">{{ extra_output }}</div>
     {% endif %}
 
     {% if cta_url %}

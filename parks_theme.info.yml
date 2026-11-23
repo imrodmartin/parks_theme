@@ -1,7 +1,8 @@
 name: Parks Theme
 type: theme
 description: 'The front-end theme for the Parks and Recreation training site. A standalone theme with no base theme, shipping seven Single Directory Components.'
-core_version_requirement: ^11 || ^12
+# ^11.3 because src/Hook uses object-oriented theme hooks, added in 11.3.
+core_version_requirement: ^11.3 || ^12
 package: Parks
 
 # Standalone theme: it inherits nothing and will never break because an
