@@ -3,9 +3,19 @@
  * @file
  * Program teaser - renders a Program node through the card component.
  *
- * The props are mapped from the node's own fields rather than from the Teaser
- * view mode's field table, so a Program renders as a card wherever a teaser
- * is asked for: the /programs listing, a Views block, a search result.
+ * A Program renders as a card wherever a teaser is asked for: the /programs
+ * listing, a Views block, a search result. The card still follows the Teaser
+ * view mode's Manage display settings:
+ *
+ * - The image and summary appear in the card only while Program image and
+ *   Summary are enabled on the Teaser display.
+ * - Every other enabled field (Session dates, Facility, Season, Age group,
+ *   and so on) renders below the card with the label and formatter set on
+ *   Manage display, in its order.
+ * - Links renders last, which is what produces the "Read more" link.
+ *
+ * Learning Module 6 (exercise 6.10.1) depends on this: changing a field on
+ * the Teaser display has to show up on /programs.
  *
  * field_image is a MEDIA reference (see Parks-Content-Model-Spec.md section 1),
  * not a plain image field, so the image has to be resolved
@@ -27,12 +37,12 @@
 
 {% set card_props = {
   heading: title,
-  summary: node.hasField('field_summary') ? node.field_summary.value|default('') : '',
+  summary: content.field_summary is defined and node.hasField('field_summary') ? node.field_summary.value|default('') : '',
   url: url,
   badge: '',
 } %}
 
-{% if node.hasField('field_image') and node.field_image.entity %}
+{% if content.field_image is defined and node.hasField('field_image') and node.field_image.entity %}
   {% set media = node.field_image.entity %}
   {% if media.hasField('field_media_image') and media.field_media_image.entity %}
     {% set image_field = media.field_media_image %}
@@ -56,4 +66,11 @@
   {{ title_prefix }}
   {{ title_suffix }}
   {{ include('parks_theme:card', card_props, with_context = false) }}
+  {# Render the remaining Teaser fields once, and only print the wrapper when
+     at least one of them produced output. #}
+  {% set details = content|without('field_image', 'field_summary', 'links')|render %}
+  {% if details|striptags|trim %}
+    <div class="parks-teaser__details">{{ details }}</div>
+  {% endif %}
+  {{ content.links }}
 </div>
