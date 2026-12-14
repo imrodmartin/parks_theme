@@ -100,3 +100,20 @@
 .parks-teaser + .parks-teaser {
   margin-top: var(--parks-space-m);
 }
+
+/* Teaser fields from Manage display, shown below the card. */
+.parks-teaser__details {
+  margin-top: var(--parks-space-s, 0.5rem);
+  font-size: var(--parks-text-s);
+}
+
+.parks-teaser__details > * + * {
+  margin-top: var(--parks-space-xs, 0.25rem);
+}
+
+.parks-teaser .node__links,
+.parks-teaser ul.links {
+  margin: var(--parks-space-xs, 0.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
