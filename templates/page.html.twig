@@ -25,8 +25,11 @@
     </header>
   {% endif %}
 
+  {# The menu blocks in these 2 regions print their own <nav>, named by their
+     block title, so these wrappers are plain <div>s. A <nav> here as well
+     would nest 2 navigation landmarks with the same name. #}
   {% if page.primary_menu %}
-    <nav class="parks-nav parks-nav--primary" role="navigation" aria-label="{{ 'Main navigation'|t }}">
+    <div class="parks-nav parks-nav--primary">
       <div class="parks-container parks-nav__inner">
         <button type="button"
                 class="parks-nav__toggle"
@@ -36,15 +39,15 @@
           {{ page.primary_menu }}
         </div>
       </div>
-    </nav>
+    </div>
   {% endif %}
 
   {% if page.secondary_menu %}
-    <nav class="parks-nav parks-nav--secondary" role="navigation" aria-label="{{ 'Secondary navigation'|t }}">
+    <div class="parks-nav parks-nav--secondary">
       <div class="parks-container parks-nav__inner parks-region--secondary-menu">
         {{ page.secondary_menu }}
       </div>
-    </nav>
+    </div>
   {% endif %}
 
   {% if page.breadcrumb %}
